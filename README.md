@@ -1,6 +1,6 @@
 # B2B Paid Media Planner
 
-> **B2B Campaign Lifecycle Toolkit**, step 5 of 9
+> **B2B Campaign Toolkit**, step 5 of 9
 >
 > [1. Position](https://github.com/rachelhong-marketing/b2b-product-marketing-agent) → [2. Plan](https://github.com/rachelhong-marketing/b2b-campaign-assistant) → [3. Content](https://github.com/rachelhong-marketing/b2b-content-strategy-assistant) → [4. Audit](https://github.com/rachelhong-marketing/b2b-geo-audit-kit) → **5. Set up** → [6. Test](https://github.com/rachelhong-marketing/b2b-campaign-test-planner) → [7. Reach](https://github.com/rachelhong-marketing/b2b-outreach-nurture-agent) → [8. Report](https://github.com/rachelhong-marketing/b2b-campaign-reporting-agent) → [9. Prove](https://github.com/rachelhong-marketing/b2b-pipeline-attribution-tool)
 
@@ -158,7 +158,7 @@ This repo captures the frameworks and processes I've used across B2B organizatio
 
 ---
 
-## The B2B Campaign Lifecycle Toolkit
+## The B2B Campaign Toolkit
 
 Nine tools, one per step of a B2B campaign, from positioning to proving pipeline. Each works on its own; together they cover the whole cycle. All sample data is made up.
 
