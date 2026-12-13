@@ -1,0 +1,12 @@
+{
+  "note": "Assumptions the forecast uses. Change them to match what your own tests show. The headroom and penalty are cautious guesses, not measured values.",
+  "lookback_months": 12,
+  "maturity_months": {"mqls": 0, "sals": 2, "sqls": 3},
+  "min_periods": 3,
+  "min_outcomes": 10,
+  "headroom": 1.25,
+  "penalty": 0.5,
+  "max_share": 0.6,
+  "scenario_percentiles": {"conservative": 75, "optimistic": 25},
+  "scenario_min_periods": 4
+}

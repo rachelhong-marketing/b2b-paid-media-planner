@@ -4,7 +4,7 @@
 >
 > [1. Position](https://github.com/rachelhong-marketing/b2b-product-marketing-agent) → [2. Plan](https://github.com/rachelhong-marketing/b2b-campaign-assistant) → [3. Content](https://github.com/rachelhong-marketing/b2b-content-strategy-assistant) → [4. Audit](https://github.com/rachelhong-marketing/b2b-geo-audit-kit) → **5. Set up** → [6. Test](https://github.com/rachelhong-marketing/b2b-campaign-test-planner) → [7. Reach](https://github.com/rachelhong-marketing/b2b-outreach-nurture-agent) → [8. Report](https://github.com/rachelhong-marketing/b2b-campaign-reporting-agent) → [9. Prove](https://github.com/rachelhong-marketing/b2b-pipeline-attribution-tool)
 
-A practical reference for B2B marketers on how to plan paid media campaigns, build retargeting audiences, and track marketing's contribution to pipeline in Salesforce. It includes a **launch checker** that builds tracking links and catches tracking mistakes before the ads go live.
+A practical reference for B2B marketers on how to plan paid media campaigns, build retargeting audiences, and track marketing's contribution to pipeline in Salesforce. It includes a **budget forecast** that turns your past campaign results into a budget by channel for a lead goal, and a **launch checker** that builds tracking links and catches tracking mistakes before the ads go live.
 
 Built from years of experience running demand gen programs at B2B SaaS and professional services companies.
 
@@ -14,6 +14,8 @@ Built from years of experience running demand gen programs at B2B SaaS and profe
 
 | You provide | What it is | Used for |
 |---|---|---|
+| Historical campaign results (for the forecast) | One row per month and channel: spend, impressions, clicks, leads, MQLs, SALs, SQLs ([sample](sample-data/campaign-history-sample.csv)) | Forecasting budget |
+| Goal or budget (for the forecast) | For example 120 MQLs in 3 months, or a $90,000 budget | Forecasting budget |
 | Campaign details | Landing page, platform, audience, ad names, launch date | Building tagged links |
 | UTM tracker | A spreadsheet with one row per ad and its tagged link ([blank template](templates/utm-tracker-template.csv)) | Checking before launch |
 | Salesforce campaign list (optional) | The campaigns that already exist in Salesforce ([sample](sample-data/salesforce-campaigns-sample.csv)) | Making sure every ad has a campaign to credit |
@@ -23,6 +25,7 @@ Built from years of experience running demand gen programs at B2B SaaS and profe
 
 | Output | What it looks like | Command |
 |---|---|---|
+| Budget forecast | For a goal: the budget needed, split by channel, with the impressions, clicks, leads, MQLs, SALs and SQLs that spend implies, and a low, base and high case. For a budget: what it should return | [Example](docs/example-forecast.md), `plan`, `budget` |
 | Tagged links | A correct link for each ad, built from its details | `build` |
 | Launch check | Each row ready or not, with every problem explained in plain English and the fix | `check` |
 | Cleaned tracker | A copy with formatting fixed and links rebuilt. Wrong sources and duplicate tags are left for a person to decide | `check --fixed` |
@@ -39,6 +42,30 @@ The approved names list ([`rules/sources.csv`](rules/sources.csv)) is the team's
 Adding a new partner takes one row. For example, to start using a new syndication vendor, add its name, `content-syndication` as the medium, and `Content Syndication` as the Salesforce type.
 
 The guides below (channels, retargeting, tracking, testing) are reference reading and don't need any input.
+
+---
+
+## Budget forecast: how much to spend to reach a lead goal
+
+Give it your own past results by month and channel, and a goal. It works out each channel's cost per marketing qualified lead (MQL), sales accepted lead (SAL) or sales qualified lead (SQL), then finds the cheapest split of budget that reaches the goal. It shows the impressions, clicks and leads that spend implies, and a low, base and high case. Or give it a budget and it shows what the budget should return.
+
+```bash
+python3 -m budget_forecast check --history sample-data/campaign-history-sample.csv
+python3 -m budget_forecast plan --history sample-data/campaign-history-sample.csv --goal sqls=60 --months 3 --test-share 0.1
+python3 -m budget_forecast budget --history sample-data/campaign-history-sample.csv --amount 120000 --stage sals --months 3
+```
+
+With Claude Code, ask: "How much do we need to spend to get 300 MQLs next quarter, based on our history?" ([skill](.claude/skills/paid-media-budget-forecast/SKILL.md)). A full example is in [docs/example-forecast.md](docs/example-forecast.md).
+
+**How it works.**
+- Every rate is a pooled total from your history (all MQLs divided by all leads, and so on) over the last 12 months.
+- Months too recent to have matured are left out of the SAL and SQL rates, because those leads have not had time to be accepted or qualified.
+- The low and high cases come from how much each channel's cost moved month to month. With fewer than 4 months, it uses the best and worst month and says the range is thin.
+- A channel needs at least 3 usable months and 10 outcomes to be forecast. Channels with less are left out, and the report suggests test budget there instead.
+- A channel keeps its cost until its spend passes 1.25 times its highest month so far. Above that, the cost per outcome rises. This rise is a cautious assumption, not something measured. Change it in [`rules/forecast-rules.json`](rules/forecast-rules.json) once you have test results.
+- No channel gets more than 60% of the budget unless you change it. `--min-share linkedin-ads=0.2` sets a floor for one channel, and `--test-share 0.1` holds back a share for channels with no history.
+
+**What it does not do.** It does not use industry benchmarks, because those are not your numbers. It cannot know about seasonality, a new offer or a bidding change. Platform leads and CRM leads are often counted differently, so keep one source per column. Planning to MQLs favors the cheapest MQLs, which may convert worse later, so the report shows cost per SQL next to it and tells you when the channel ranking changes. A person sets the final budget.
 
 ---
 
@@ -123,6 +150,8 @@ Campaign planning (the theme, the campaign plan and the core brief) happens befo
 | File | What it covers |
 |---|---|
 | [UTM Tracker Template](templates/utm-tracker-template.csv) | Copy-paste template for tracking all paid links in one place (the launch checker reads this format) |
+| [Campaign history sample](sample-data/campaign-history-sample.csv) | The format the budget forecast reads (made-up data) |
+| [Forecast rules](rules/forecast-rules.json) | The assumptions the forecast uses, such as the share limit; change them to match your tests |
 | [Allowed sources and mediums](rules/sources.csv) | The shared source list the launch checker enforces; add your own partners |
 
 ---
@@ -168,7 +197,7 @@ Nine tools, one per step of a B2B campaign, from positioning to proving pipeline
 | 2. Plan | [B2B Campaign Assistant](https://github.com/rachelhong-marketing/b2b-campaign-assistant) | Turn the positioning into a campaign theme, write the campaign plan and core brief, then draft execution briefs, keywords, landing page and ad copy, all checked before launch. |
 | 3. Content | [B2B Content Strategy Assistant](https://github.com/rachelhong-marketing/b2b-content-strategy-assistant) | Pick content topics inside the campaign theme from audience questions, news, competitors and keyword data, outline and check each piece so search and AI answer tools can quote it, and log whether AI answers cite you. |
 | 4. Audit | [B2B GEO Audit Kit](https://github.com/rachelhong-marketing/b2b-geo-audit-kit) | Check that your pages can be found and quoted by search and AI answer tools, and audit the content strategy for coverage gaps, stale and competing pages and funnel balance. |
-| 5. Set up | **B2B Paid Media Planner** (this repo) | Plan channels and retargeting, then build and check tracking links before launch. |
+| 5. Set up | **B2B Paid Media Planner** (this repo) | Forecast budget by channel from past results, plan channels and retargeting, then build and check tracking links before launch. |
 | 6. Test | [B2B Campaign Test Planner](https://github.com/rachelhong-marketing/b2b-campaign-test-planner) | Plan tests in waves, let the ad platform call the winner, check MQLs, and size tests when volume is small. |
 | 7. Reach | [B2B Account Outreach and Nurture Agent](https://github.com/rachelhong-marketing/b2b-outreach-nurture-agent) | After launch, route leads to nurture or the SDR, find the gaps in target-account contacts from ZoomInfo or Clay, and draft multi-channel sequences and nurture tracks for a person to approve. |
 | 8. Report | [B2B Campaign Reporting Agent](https://github.com/rachelhong-marketing/b2b-campaign-reporting-agent) | Consolidate ad platform and CRM data into one file, check every channel and funnel stage for gaps, and draft insights. |
