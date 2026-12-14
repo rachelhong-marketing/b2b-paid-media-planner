@@ -124,7 +124,7 @@ All sample data in [`sample-data/`](sample-data/) is made up.
 
 ## What's Inside
 
-Campaign planning (the theme, the campaign plan and the core brief) happens before this step, in [step 2, the B2B Campaign Assistant](https://github.com/rachelhong-marketing/b2b-campaign-assistant). Its [Campaign Planning Framework](https://github.com/rachelhong-marketing/b2b-campaign-assistant/blob/main/framework/campaign-planning-framework.md) covers input gathering, what makes a good B2B campaign theme, ABM considerations and the shared brainstorm.
+Campaign planning (the theme, the campaign plan and the core brief) happens before this step, in [step 2, the B2B Campaign Assistant](https://github.com/rachelhong-marketing/b2b-campaign-assistant). Its [Campaign Planning Framework](https://github.com/rachelhong-marketing/b2b-campaign-assistant/blob/main/framework/campaign-planning-framework.md) covers input gathering, what makes a good B2B campaign angle, ABM considerations and the shared brainstorm.
 
 ### Paid Media Channels & Retargeting
 | Doc | What it covers |
@@ -194,8 +194,8 @@ Nine tools, one per step of a B2B campaign, from positioning to proving pipeline
 | Step | Tool | What it does |
 |---|---|---|
 | 1. Position | [B2B Product Marketing Agent](https://github.com/rachelhong-marketing/b2b-product-marketing-agent) | Assist the product marketer: draft ideal customer profile hypotheses from deals, target accounts and sales notes, read competitors' public websites for competitive intelligence, and suggest positioning and messaging moves, plus persona guides, pitch deck outlines and messaging pillars backed by approved proof. The product marketer decides. |
-| 2. Plan | [B2B Campaign Assistant](https://github.com/rachelhong-marketing/b2b-campaign-assistant) | Turn the positioning into a campaign theme, write the campaign plan and core brief, then draft execution briefs, keywords, landing page and ad copy, all checked before launch. |
-| 3. Content | [B2B Content Strategy Assistant](https://github.com/rachelhong-marketing/b2b-content-strategy-assistant) | Pick content topics inside the campaign theme from audience questions, news, competitors and keyword data, outline and check each piece so search and AI answer tools can quote it, and log whether AI answers cite you. |
+| 2. Plan | [B2B Campaign Assistant](https://github.com/rachelhong-marketing/b2b-campaign-assistant) | Turn the positioning into a campaign angle, write the campaign plan and core brief, then draft execution briefs, keywords, landing page and ad copy, all checked before launch. |
+| 3. Content | [B2B Content Strategy Assistant](https://github.com/rachelhong-marketing/b2b-content-strategy-assistant) | Pick content topics inside the campaign angle from audience questions, news, competitors and keyword data, outline and check each piece so search and AI answer tools can quote it, and log whether AI answers cite you. |
 | 4. Audit | [B2B GEO Audit Kit](https://github.com/rachelhong-marketing/b2b-geo-audit-kit) | Check that your pages can be found and quoted by search and AI answer tools, and audit the content strategy for coverage gaps, stale and competing pages and funnel balance. |
 | 5. Set up | **B2B Paid Media Planner** (this repo) | Forecast budget by channel from past results, plan channels and retargeting, then build and check tracking links before launch. |
 | 6. Test | [B2B Campaign Test Planner](https://github.com/rachelhong-marketing/b2b-campaign-test-planner) | Plan tests in waves, let the ad platform call the winner, check MQLs, and size tests when volume is small. |
