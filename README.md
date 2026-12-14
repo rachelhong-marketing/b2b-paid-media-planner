@@ -131,7 +131,6 @@ Campaign planning (the theme, the campaign plan and the core brief) happens befo
 |---|---|
 | [Channel & Content Guide](retargeting/channel-and-content-guide.md) | Channel selection by funnel stage, content format matching, targeting logic per platform |
 | [Retargeting Strategy](retargeting/retargeting-strategy.md) | How to build audience pools across LinkedIn, Google, ZoomInfo Display, and Meta Ads — platform minimums, common mistakes |
-| [Brand + Demand Channel Waterfall](retargeting/brand-demand-channel-waterfall.md) | How brand awareness and demand gen channels should hand off audiences across the full buyer journey |
 
 ### Tracking & Attribution
 | Doc | What it covers |
