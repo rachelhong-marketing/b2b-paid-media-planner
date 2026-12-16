@@ -1,0 +1,6 @@
+{
+  "note": "Words that mark an ad as aimed at a competitor's customers (conquesting). Edit to match your market.",
+  "conquest_patterns": ["alternative", "\\bvs\\.?\\b", "versus", "outgrown", "switch(ing)? (from|to)", "replace (your|the)", "compare", "better than", "instead of", "competitor"],
+  "heavy_competitors": 2,
+  "max_unlabeled_share": 0.3
+}

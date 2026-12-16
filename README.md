@@ -19,6 +19,7 @@ Built from years of experience running demand gen programs at B2B SaaS and profe
 | Campaign details | Landing page, platform, audience, ad names, launch date | Building tagged links |
 | UTM tracker | A spreadsheet with one row per ad and its tagged link ([blank template](templates/utm-tracker-template.csv)) | Checking before launch |
 | Salesforce campaign list (optional) | The campaigns that already exist in Salesforce ([sample](sample-data/salesforce-campaigns-sample.csv)) | Making sure every ad has a campaign to credit |
+| Competitor ad log (optional, for the competitor ad scan) | One row per competitor ad you saw in a public ad library: channel, headline, a summary in your own words, offer, link ([sample](sample-data/competitor-ads-sample.csv)) | Seeing the field before you plan |
 | Your own ad partners (optional) | Add any partner not already in the [approved names list](rules/sources.csv), such as a new syndication vendor | Naming rules |
 
 ### What you get back
@@ -29,6 +30,7 @@ Built from years of experience running demand gen programs at B2B SaaS and profe
 | Tagged links | A correct link for each ad, built from its details | `build` |
 | Launch check | Each row ready or not, with every problem explained in plain English and the fix | `check` |
 | Cleaned tracker | A copy with formatting fixed and links rebuilt. Wrong sources and duplicate tags are left for a person to decide | `check --fixed` |
+| Competitor ad scan | A Word report on what competitors advertise: where, what they say, what they offer, which ads aim at a rival's customers, what is new, and questions for your plan | [Example](docs/example-competitor-ad-scan.md), `competitor_ads report` |
 | Approved names list | The exact spellings your team may use for where traffic comes from (`linkedin`) and how (`paid-social`) | `rules` |
 
 ### What the approved names list is for
@@ -122,6 +124,27 @@ All sample data in [`sample-data/`](sample-data/) is made up.
 
 ---
 
+## Competitor ad scan: see what competitors are running before you plan
+
+Before you choose channels and budget, look at what competitors already advertise. You (or Claude, working in your own visible browser) read the public ad libraries and log each ad in a CSV. The tool checks the log, counts it, and writes a Word report with a Markdown copy.
+
+```bash
+python3 -m competitor_ads check sample-data/competitor-ads-sample.csv
+python3 -m competitor_ads report --observations sample-data/competitor-ads-sample.csv --brand "Fernhill Software" \
+  --our-channels linkedin-ads,google-search-ads,meta-ads --our-offers "Demo or sales call,Case study" \
+  --previous sample-data/competitor-ads-previous.csv --out output/competitor-ad-scan
+```
+
+The report shows, for each competitor: which channels they advertise on, the messages they push, what they offer and whether it sits behind a form, the ad formats they use on each channel, and ads or search terms aimed at a rival's customers (words such as "alternative" or "switch"). With a previous log it lists what is new. It ends with questions for your team: channels and offers competitors use that you do not, messages that several competitors share, and messages only one uses. Example: [Word report](docs/example-competitor-ad-scan.docx), [Markdown copy](docs/example-competitor-ad-scan.md).
+
+**Where the ads come from.** The [LinkedIn Ad Library](https://www.linkedin.com/ad-library), the [Google Ads Transparency Center](https://adstransparency.google.com) and the [Meta Ad Library](https://www.facebook.com/ads/library) are public. With Claude Code, ask: "Scan what our competitors are advertising and build the report" ([skill](.claude/skills/competitor-ad-scan/SKILL.md)). It reads the libraries in your visible window, slowly, never clicks an ad, never fills a form, and stops at any login, CAPTCHA or warning. Library terms can limit automated use, and LinkedIn bans it, so read each library's terms and keep the volume low. You can also browse by hand and paste each ad into the log.
+
+**How the log is kept honest.** A headline is 200 characters at most and a summary is 300, written in your own words, so full ad text is never copied. The check fails a wrong channel, a bad date or a missing link, and the report is not written until the log is clean. Offer types and the words that mark an ad aimed at a rival's customers come from editable files: [`rules/offer-types.csv`](rules/offer-types.csv) and [`rules/ad-scan-rules.json`](rules/ad-scan-rules.json).
+
+**What it does not tell you.** Spend, impressions, clicks and results are not public, so the report counts ads and cannot say which ones work. The log is what was seen on the day. Ads that ended are gone from the libraries. Treat the questions at the end as prompts for a person to decide.
+
+---
+
 ## What's Inside
 
 Campaign planning (the theme, the campaign plan and the core brief) happens before this step, in [step 2, the B2B Campaign Assistant](https://github.com/rachelhong-marketing/b2b-campaign-assistant). Its [Campaign Planning Framework](https://github.com/rachelhong-marketing/b2b-campaign-assistant/blob/main/framework/campaign-planning-framework.md) covers input gathering, what makes a good B2B campaign angle, ABM considerations and the shared brainstorm.
@@ -152,6 +175,8 @@ Campaign planning (the theme, the campaign plan and the core brief) happens befo
 | [Campaign history sample](sample-data/campaign-history-sample.csv) | The format the budget forecast reads (made-up data) |
 | [Forecast rules](rules/forecast-rules.json) | The assumptions the forecast uses, such as the share limit; change them to match your tests |
 | [Allowed sources and mediums](rules/sources.csv) | The shared source list the launch checker enforces; add your own partners |
+| [Competitor ad log sample](sample-data/competitor-ads-sample.csv) | The format the competitor ad scan reads (made-up data) |
+| [Offer types](rules/offer-types.csv) and [ad scan rules](rules/ad-scan-rules.json) | What counts as a demo, a report or a case study, and the words that mark an ad aimed at a rival's customers |
 
 ---
 
